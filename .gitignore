@@ -1,8 +1,0 @@
-# Archivos temporales del sistema y editores
-.DS_Store
-Thumbs.db
-
-# Perfiles/capturas temporales de pruebas de navegador
-.edge-*/
-*-check.png
-responsive-*.png
