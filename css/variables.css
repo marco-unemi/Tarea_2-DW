@@ -1,0 +1,23 @@
+:root {
+  --color-background: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-ink: #28312e;
+  --color-muted: #67736f;
+  --color-primary: #8b3f53;
+  --color-primary-dark: #642a3b;
+  --color-accent: #2f7d70;
+  --color-soft: #f1e6dd;
+  --color-border: #dfd7cf;
+  --color-error: #b3261e;
+  --color-success: #1f7a4d;
+  --shadow-soft: 0 18px 40px rgba(40, 49, 46, 0.12);
+  --font-main: "Segoe UI", Arial, sans-serif;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 4rem;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}

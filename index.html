@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crochet Luna | Productos tejidos</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Navegacion principal">
+      <a class="brand" href="#inicio">Crochet Luna</a>
+      <ul class="nav-links">
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#cuidados">Cuidados</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-content">
+        <p class="eyebrow">Tejidos hechos a mano</p>
+        <h1 id="titulo-principal">Productos de crochet para regalar, decorar y usar cada dia</h1>
+        <p class="hero-text">
+          Amigurumis, bolsos, flores y accesorios personalizados con colores suaves,
+          materiales comodos y acabados pensados para durar.
+        </p>
+        <a class="button-link" href="#contacto">Solicitar producto</a>
+      </div>
+
+      <figure class="hero-image">
+        <img src="assets/crochet-products.svg" alt="Ilustracion de productos tejidos a crochet">
+      </figure>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="productos" aria-labelledby="productos-titulo">
+      <div class="section-heading">
+        <p class="eyebrow">Catalogo</p>
+        <h2 id="productos-titulo">Productos destacados</h2>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="product-tag">Personalizable</span>
+          <h3>Amigurumis</h3>
+          <p>Figuras suaves para detalles especiales, decoracion infantil o colecciones.</p>
+          <strong>Desde $12</strong>
+        </article>
+
+        <article class="product-card">
+          <span class="product-tag">Uso diario</span>
+          <h3>Bolsos tejidos</h3>
+          <p>Bolsos livianos con asas resistentes, ideales para salidas casuales.</p>
+          <strong>Desde $18</strong>
+        </article>
+
+        <article class="product-card">
+          <span class="product-tag">Decoracion</span>
+          <h3>Flores eternas</h3>
+          <p>Ramos tejidos que conservan color y forma sin mantenimiento complicado.</p>
+          <strong>Desde $10</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="cuidados" aria-labelledby="cuidados-titulo">
+      <div class="care-layout">
+        <div>
+          <p class="eyebrow">Guia rapida</p>
+          <h2 id="cuidados-titulo">Cuidados del tejido</h2>
+          <p>
+            Los productos de crochet se conservan mejor con lavado delicado,
+            secado a la sombra y guardado en lugares secos.
+          </p>
+        </div>
+
+        <div class="care-panel">
+          <button class="secondary-button" type="button" id="toggleCare">
+            Ver recomendaciones
+          </button>
+          <ul class="care-list hidden" id="careList">
+            <li>Lavar a mano con agua fria y jabon suave.</li>
+            <li>No retorcer la prenda; retirar el exceso de agua con una toalla.</li>
+            <li>Evitar plancha directa sobre el tejido.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="section-heading">
+        <p class="eyebrow">Solicitud</p>
+        <h2 id="contacto-titulo">Formulario de contacto</h2>
+      </div>
+
+      <form class="contact-form" id="requestForm" action="/solicitud-producto" method="post" novalidate>
+        <div class="form-row">
+          <label for="name">Nombre completo</label>
+          <input type="text" id="name" name="name" placeholder="Ej: Ana Torres" required minlength="3">
+          <small class="error-message" id="nameError"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Correo electronico</label>
+          <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+          <small class="error-message" id="emailError"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Telefono</label>
+          <input type="tel" id="phone" name="phone" placeholder="0999999999" pattern="[0-9]{10}" required>
+          <small class="error-message" id="phoneError"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="quantity">Cantidad</label>
+          <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" required>
+          <small class="error-message" id="quantityError"></small>
+        </div>
+
+        <fieldset class="form-row">
+          <legend>Producto solicitado</legend>
+          <label class="option">
+            <input type="radio" name="product" value="Amigurumi" required>
+            Amigurumi
+          </label>
+          <label class="option">
+            <input type="radio" name="product" value="Bolso tejido">
+            Bolso tejido
+          </label>
+          <label class="option">
+            <input type="radio" name="product" value="Flores eternas">
+            Flores eternas
+          </label>
+          <small class="error-message" id="productError"></small>
+        </fieldset>
+
+        <div class="form-row">
+          <label for="details">Detalles del pedido</label>
+          <textarea id="details" name="details" rows="4" placeholder="Color, tamano, fecha aproximada o idea del producto"></textarea>
+        </div>
+
+        <label class="option option-consent">
+          <input type="checkbox" id="terms" name="terms" required>
+          Acepto ser contactado para coordinar mi solicitud.
+        </label>
+        <small class="error-message" id="termsError"></small>
+
+        <button class="primary-button" type="submit">Enviar solicitud</button>
+        <p class="success-message" id="successMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Crochet Luna. Productos tejidos con dedicacion.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
